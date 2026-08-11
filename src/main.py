@@ -7,8 +7,7 @@ from src.aggregate import (
     monthly_revenue, return_rate
 )
 from src.load import load_to_postgres
-from src.config import CLEANED_DATA_PATH, CURATED_DATA_PATH
-
+from src.config import settings
 def run_pipeline():
     print("Starting pipeline...")
 
@@ -27,8 +26,8 @@ def run_pipeline():
     print(f"Transformed data: {df_transformed.count()} rows")
 
     # Write cleaned and curated datasets to disk
-    df_clean.write.parquet(CLEANED_DATA_PATH, mode="overwrite")
-    df_transformed.write.parquet(CURATED_DATA_PATH, mode="overwrite")
+    df_clean.write.parquet(settings.cleaned_data_path, mode="overwrite")
+    df_transformed.write.parquet(settings.curated_data_path, mode="overwrite")
     print("Cleaned and curated data written to disk")
 
     # Load curated data into Postgres

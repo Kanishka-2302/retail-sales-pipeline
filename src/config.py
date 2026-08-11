@@ -1,31 +1,29 @@
-import os
-from dotenv import load_dotenv
+from pydantic_settings import BaseSettings
 
-load_dotenv()
+class Settings(BaseSettings):
+    db_host: str
+    db_port: int
+    db_name: str
+    db_user: str
+    db_password: str
 
-# Paths
-RAW_DATA_PATH = "data/raw/retail_sales_dataset.csv"
-CLEANED_DATA_PATH = "data/cleaned/cleaned_sales"
-CURATED_DATA_PATH = "data/curated/curated_sales"
-QUANTITY_PLACEHOLDER_VALUE = 999
+    raw_data_path: str = "data/raw/retail_sales_dataset.csv"
+    cleaned_data_path: str = "data/cleaned/cleaned_sales"
+    curated_data_path: str = "data/curated/curated_sales"
+    jdbc_jar_path: str = "/Users/kanishkanadkarni/postgresql-42.7.4.jar"
+    quantity_placeholder_value: int = 999
 
-JDBC_JAR_PATH = "/Users/kanishkanadkarni/postgresql-42.7.4.jar"
+    class Config:
+        env_file = ".env"
 
-# Database connection
-DB_CONFIG = {
-    "host": os.environ.get("DB_HOST"),
-    "port": os.environ.get("DB_PORT"),
-    "name": os.environ.get("DB_NAME"),
-    "user": os.environ.get("DB_USER"),
-    "password": os.environ.get("DB_PASSWORD"),
-}
+settings = Settings()
 
 def jdbc_url():
-    return f"jdbc:postgresql://{DB_CONFIG['host']}:{DB_CONFIG['port']}/{DB_CONFIG['name']}"
+    return f"jdbc:postgresql://{settings.db_host}:{settings.db_port}/{settings.db_name}"
 
 def jdbc_properties():
     return {
-        "user": DB_CONFIG["user"],
-        "password": DB_CONFIG["password"],
+        "user": settings.db_user,
+        "password": settings.db_password,
         "driver": "org.postgresql.Driver",
     }

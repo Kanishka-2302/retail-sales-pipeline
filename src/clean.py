@@ -1,5 +1,5 @@
 from pyspark.sql.functions import col, when, trim, initcap, try_to_date, coalesce
-from src.config import QUANTITY_PLACEHOLDER_VALUE
+from src.config import settings
 
 def drop_missing_ids(df):
     return df.na.drop(subset=["order_id"])
@@ -41,7 +41,7 @@ def drop_missing_quantities(df, column="quantity"):
     return df.na.drop(subset=[column])
 
 def drop_quantity_placeholder(df):
-    return df.filter(col("quantity") != QUANTITY_PLACEHOLDER_VALUE)
+    return df.filter(col("quantity") != settings.quantity_placeholder_value)
 
 def clean_data(df):
     df = drop_missing_ids(df)
