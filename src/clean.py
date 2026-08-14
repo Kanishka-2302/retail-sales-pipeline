@@ -37,6 +37,9 @@ def check_age(df, column="age"):
         when((col(column) < 0) | (col(column) > 100), None).otherwise(col(column))
     )
 
+def drop_duplicate_order_ids(df):
+    return df.dropDuplicates(["order_id"])
+
 def drop_missing_quantities(df, column="quantity"):
     return df.na.drop(subset=[column])
 
@@ -45,6 +48,7 @@ def drop_quantity_placeholder(df):
 
 def clean_data(df):
     df = drop_missing_ids(df)
+    df = drop_duplicate_order_ids(df)
     df = standardize_categorical_columns(df)
     df = standardize_date(df)
     df = standardize_gender(df)

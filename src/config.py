@@ -18,6 +18,10 @@ class Settings(BaseSettings):
 
 settings = Settings()
 
+CLEANED_DATA_PATH = settings.cleaned_data_path
+CURATED_DATA_PATH = settings.curated_data_path
+
+
 def jdbc_url():
     return f"jdbc:postgresql://{settings.db_host}:{settings.db_port}/{settings.db_name}"
 
