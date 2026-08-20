@@ -42,11 +42,3 @@ about each one. Ordered by when they were fixed.
 
 **Tests added/updated:** New test `test_clean_data_deduplicates_order_ids` in `test_clean.py`. Removed the `xfail` marker from `test_no_duplicate_order_ids_in_curated_output` in `test_data_quality.py`.
 
----
-
-## Still open (not fixed, deliberately left as-is)
-
-### `standardize_date()` doesn't support `yyyy/MM/dd`
-
-**File:** `src/clean.py`
-Tries five formats (`yyyy-MM-dd`, `MM/dd/yyyy`, `dd-MM-yyyy`, `dd/MM/yyyy`, `MM-dd-yyyy`) but not `yyyy/MM/dd`. A date like `"2023/09/08"` silently becomes null instead of parsing. Documented and covered by `tests/test_clean.py::test_standardize_date_unsupported_format_becomes_null`, which currently asserts the null (broken) behavior. Left unfixed for now — flag if you want this format added to the `coalesce(try_to_date(...))` chain in `standardize_date()`.
