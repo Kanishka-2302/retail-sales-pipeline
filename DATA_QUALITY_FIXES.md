@@ -29,16 +29,4 @@ about each one. Ordered by when they were fixed.
 
 **Tests updated:** `test_age_groups_null_age_is_mislabeled_as_senior` (asserted the old broken behavior) renamed to `test_age_groups_null_age_stays_unclassified`, now asserts `age_group is None`. Removed the `xfail` marker from `test_null_age_does_not_get_mislabeled_as_senior`. `test_age_group_domain_is_constrained` updated to allow `None` as a valid `age_group` value (previously only `{Minor, Adult, Senior}`).
 
----
-
-## 3. `clean_data()` — no deduplication on `order_id`
-
-**File:** `src/clean.py`
-**Found by:** `tests/test_clean.py::test_clean_data_deduplicates_order_ids`, `tests/test_data_quality.py::test_no_duplicate_order_ids_in_curated_output`
-
-**Problem:** The raw CSV has 109 exact duplicate rows (same `order_id` appearing more than once). `clean_data()` never deduplicated, so every duplicate order got double-counted in every downstream aggregate (revenue, quantity sold, order counts, etc.) once loaded into `curated_sales`.
-
-**Fix:** Added `drop_duplicate_order_ids()`, which calls `df.dropDuplicates(["order_id"])`, and inserted it into `clean_data()` right after `drop_missing_ids()`. Order matters here: it has to run *after* dropping null-id rows, not before — Spark treats nulls as equal for deduplication grouping, so deduping first would have collapsed all null-id rows into a single surviving null-id row instead of dropping all of them.
-
-**Tests added/updated:** New test `test_clean_data_deduplicates_order_ids` in `test_clean.py`. Removed the `xfail` marker from `test_no_duplicate_order_ids_in_curated_output` in `test_data_quality.py`.
 
